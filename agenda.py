@@ -24,20 +24,34 @@ def switch(option, file):
         case 1:
             save_contact(file)
         case 2:
+            modify_contact(file)
         case 3:
+            delete_contact(file)
         case 4:
+            search_contact(file)
         case 5:
+            list_contacts(file)
 
 
-def save_contact(file):
-    fields = [
-        input("Ingrese el nombre del contacto: "),
-        input("Ingrese los apellidos del contacto: "),
-        input("Ingrese el correo del contacto: "),
-        input("Ingrese el teléfono del contacto: "),
-        input("Ingrese el teléfono 2 del contacto (opcional): "),
-        input("Ingrese la dirección del contacto: ")
-    ]
+def save_contact(file, modify=False):
+    if not modify:
+        fields = [
+            input("Ingrese el nombre del contacto: "),
+            input("Ingrese los apellidos del contacto: "),
+            input("Ingrese el correo del contacto: "),
+            input("Ingrese el teléfono del contacto: "),
+            input("Ingrese el teléfono 2 del contacto (opcional): "),
+            input("Ingrese la dirección del contacto: ")
+        ]
+    else:
+        fields = [
+            input("Ingrese el nuevo nombre del contacto: "),
+            input("Ingrese los nuevos apellidos del contacto: "),
+            input("Ingrese el nuevo correo del contacto: "),
+            input("Ingrese el nuevo teléfono del contacto: "),
+            input("Ingrese el nuevo teléfono 2 del contacto (opcional): "),
+            input("Ingrese la nueva dirección del contacto: ")
+        ]
 
     with open(file, 'a') as f:
         writer = csv.writer(f, delimiter=";")
@@ -74,13 +88,16 @@ def search_contact(file):
         if not found:
             print("No se encontraron contactos con ese dato.")
 
-#
-# def modify_contact(file):
-#     search_mail = input("Ingrese el correo del contacto a modificar: ")
-#
-#     with open(file, 'r+') as f:
-#         dict = csv.DictReader(f, delimiter=';')
-#         for row in dict:
+
+def list_contacts(file):
+    with open(file, 'r') as f:
+        print(sorted([line.strip().replace(";", " ") for line in f]))
+
+
+def modify_contact(file):
+    delete_contact(file, show_message=False)
+    save_contact(file, modify=True)
+    print("Contacto modificado.")
 
 
 def main():
