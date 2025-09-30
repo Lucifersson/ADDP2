@@ -44,6 +44,45 @@ def save_contact(file):
         writer.writerow(fields)
 
 
+def delete_contact(file, show_message=True):
+    search_mail = input("Ingrese el correo del contacto a eliminar: ")
+
+    with open(file, 'r') as f:
+        dict_file = csv.DictReader(f, delimiter=';')
+        rows = [row for row in dict_file if row['Correo'] != search_mail]
+        fieldnames = dict_file.fieldnames
+
+    with open(file, 'w') as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames, delimiter=';')
+        writer.writeheader()
+        writer.writerows(rows)
+
+    if show_message:
+        print(f"Contacto con correo {search_mail} eliminado (si existía).")
+
+
+def search_contact(file):
+    contact_data = input("Ingrese al menos un dato sobre el contacto a buscar: ")
+
+    with open(file, 'r') as f:
+        dict_file = csv.DictReader(f, delimiter=';')
+        found = False
+        for row in dict_file:
+            if contact_data in row.values():
+                print(row)
+                found = True
+        if not found:
+            print("No se encontraron contactos con ese dato.")
+
+#
+# def modify_contact(file):
+#     search_mail = input("Ingrese el correo del contacto a modificar: ")
+#
+#     with open(file, 'r+') as f:
+#         dict = csv.DictReader(f, delimiter=';')
+#         for row in dict:
+
+
 def main():
     file_name = "contactos"
     created_file = create_file(file_name)
