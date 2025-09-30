@@ -62,17 +62,24 @@ def delete_contact(file, show_message=True):
     search_mail = input("Ingrese el correo del contacto a eliminar: ")
 
     with open(file, 'r') as f:
-        dict_file = csv.DictReader(f, delimiter=';')
-        rows = [row for row in dict_file if row['Correo'] != search_mail]
-        fieldnames = dict_file.fieldnames
+        if search_mail in f.read():
+            dict_file = csv.DictReader(f, delimiter=';')
+            rows = [row for row in dict_file if row['Correo'] != search_mail]
+            fieldnames = dict_file.fieldnames
 
-    with open(file, 'w') as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames, delimiter=';')
-        writer.writeheader()
-        writer.writerows(rows)
+            with open(file, 'w') as f:
+                writer = csv.DictWriter(f, fieldnames=fieldnames, delimiter=';')
+                writer.writeheader()
+                writer.writerows(rows)
 
-    if show_message:
-        print(f"Contacto con correo {search_mail} eliminado (si existía).")
+            if show_message:
+                print(f"Contacto con correo {search_mail} eliminado (si existía).")
+
+            return True
+
+        else:
+            print("No existe el contacto.")
+            return False
 
 
 def search_contact(file):
@@ -95,9 +102,11 @@ def list_contacts(file):
 
 
 def modify_contact(file):
-    delete_contact(file, show_message=False)
-    save_contact(file, modify=True)
-    print("Contacto modificado.")
+    if delete_contact(file, show_message=False):
+        save_contact(file, modify=True)
+        print("Contacto modificado.")
+    else:
+        print("No se pudo modificar el contacto porque no existe.")
 
 
 def main():
