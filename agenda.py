@@ -107,6 +107,7 @@ def modify_contact(file):
         print("Contacto modificado.")
     else:
         print("No se pudo modificar el contacto porque no existe.")
+        #nota para hacer push, quitar
 
 
 def main():
